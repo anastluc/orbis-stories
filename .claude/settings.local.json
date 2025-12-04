@@ -24,7 +24,8 @@
       "Bash(curl -s -I \"https://democratic-reflection-events.web.app/events/XIK1qh5wUGuwW5IyxaZx/files/reflections.csv\")",
       "Bash(curl -s \"http://localhost:5000/api/dr/events/XIK1qh5wUGuwW5IyxaZx/files/cards.json\")",
       "Bash(git add:*)",
-      "Bash(git reset:*)"
+      "Bash(git reset:*)",
+      "Bash(git commit:*)"
     ],
     "deny": [],
     "ask": []
