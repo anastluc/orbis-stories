@@ -1,0 +1,39 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(ownerId) {
+      return isAuthenticated() && request.auth.uid == ownerId;
+    }
+
+    function isProjectOwner(projectId) {
+      return isAuthenticated() &&
+             firestore.get(/databases/(default)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+    }
+
+    // Project assets
+    match /projects/{projectId}/assets/{allPaths=**} {
+      // Read if user owns the project
+      allow read: if isProjectOwner(projectId);
+
+      // Write (create/update/delete) if user owns the project
+      // Limit file size to 10MB
+      allow write: if isProjectOwner(projectId)
+                   && request.resource.size < 10 * 1024 * 1024;
+    }
+
+    // Exported stories
+    match /exports/{projectId}/{storyId}/{fileName} {
+      // Anyone can read exported stories (they can be shared)
+      allow read: if true;
+
+      // Only project owner can create exports
+      allow write: if isProjectOwner(projectId);
+    }
+  }
+}

@@ -1,0 +1,17 @@
+web admin interface that is split into three:
+
+1. load discussions from BCause - add ids
+2. load events from DR - add experiment ids
+3. load polls from PolisORBIS - add ids
+
+Then it invokes “fetch analysis” for :
+
+1. each item
+2. each tool group
+3. all together
+
+All of those go into a “pool” of resources. You can add further images or other graphics
+
+Then enter into a story editor that you design little “stories” (like instagram stories) that you have the above pool of resources in the sidebar, you can add text or even transitions. Each story you synthesise as you like using resources
+
+After that you can export the result as html or in an story-view space where you can see the same interface as instagram stories where by clicking left you move to the next, right to the previous, there is a small navigation bar on top showing as small bars each story and you can see progress how much each story will last.

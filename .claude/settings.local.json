@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(npm install)",
+      "Bash(npm run build)",
+      "Bash(cat:*)",
+      "Bash(chmod:*)",
+      "WebFetch(domain:bcause-ai-enhancement.services)",
+      "Bash(firebase projects:list:*)",
+      "Bash(firebase use:*)",
+      "Bash(firebase firestore:rules:*)",
+      "Bash(firebase deploy:*)",
+      "Bash(curl -s http://localhost:5000/api/bcause/analysis/-OfTlPU7NqDxLqJtFsTs)",
+      "Bash(python3:*)",
+      "Bash(curl -s \"https://democratic-reflection-events.web.app/events/XIK1qh5wUGuwW5IyxaZx/files/reflections.csv\")",
+      "Bash(curl -s \"https://democratic-reflection-events.web.app/api/events/XIK1qh5wUGuwW5IyxaZx/files/reflections.csv\")",
+      "WebFetch(domain:democratic-reflection-events.web.app)",
+      "Bash(curl -s \"http://localhost:5000/api/dr/events/XIK1qh5wUGuwW5IyxaZx/files/reflections.csv\")",
+      "Bash(curl -v \"http://localhost:5000/api/dr/events/XIK1qh5wUGuwW5IyxaZx/files/reflections.csv\")",
+      "Bash(curl -v \"http://localhost:5000/api/dr/events/XIK1qh5wUGuwW5IyxaZx/files/cards.json\")",
+      "Bash(curl -v \"https://democratic-reflection-events.web.app/events/XIK1qh5wUGuwW5IyxaZx/files/cards.json\")",
+      "Bash(curl -s -I \"https://democratic-reflection-events.web.app/events/XIK1qh5wUGuwW5IyxaZx/files/cards.json\")",
+      "Bash(curl -s -I \"https://democratic-reflection-events.web.app/events/XIK1qh5wUGuwW5IyxaZx/files/reflections.csv\")",
+      "Bash(curl -s \"http://localhost:5000/api/dr/events/XIK1qh5wUGuwW5IyxaZx/files/cards.json\")",
+      "Bash(git add:*)",
+      "Bash(git reset:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

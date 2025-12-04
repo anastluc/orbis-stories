@@ -1,0 +1,112 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(ownerId) {
+      return isAuthenticated() && request.auth.uid == ownerId;
+    }
+
+    // Projects collection
+    match /projects/{projectId} {
+      // Allow read if authenticated (query filtering handles ownerId check)
+      // For get operations, check ownerId matches
+      allow get: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+
+      // For list/query operations, allow if authenticated
+      // The where('ownerId', '==', userId) in the query ensures only owned projects are returned
+      allow list: if isAuthenticated();
+
+      // Only authenticated users can create projects (must set themselves as owner)
+      // Simplified to allow description to be optional
+      allow create: if isAuthenticated()
+                    && request.resource.data.ownerId == request.auth.uid
+                    && request.resource.data.name is string;
+
+      // Only project owner can update
+      allow update: if isOwner(resource.data.ownerId);
+
+      // Only project owner can delete
+      allow delete: if isOwner(resource.data.ownerId);
+
+      // Resources subcollection
+      match /resources/{resourceId} {
+        // Read if user owns the parent project
+        allow read: if isAuthenticated() &&
+                      get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+
+        // Create if user owns the parent project
+        allow create: if isAuthenticated() &&
+                        get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid &&
+                        request.resource.data.projectId == projectId &&
+                        request.resource.data.createdBy == request.auth.uid;
+
+        // Update/Delete if user owns the parent project
+        allow update, delete: if isAuthenticated() &&
+                                get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+      }
+
+      // Stories subcollection
+      match /stories/{storyId} {
+        // Read if user owns the parent project
+        allow read: if isAuthenticated() &&
+                      get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+
+        // Create if user owns the parent project
+        allow create: if isAuthenticated() &&
+                        get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid &&
+                        request.resource.data.projectId == projectId &&
+                        request.resource.data.createdBy == request.auth.uid;
+
+        // Update/Delete if user owns the parent project
+        allow update, delete: if isAuthenticated() &&
+                                get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+      }
+
+      // Discussions subcollection
+      match /discussions/{discussionId} {
+        // Read if user owns the parent project
+        allow read: if isAuthenticated() &&
+                      get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+
+        // Create/Update if user owns the parent project
+        allow create, update: if isAuthenticated() &&
+                        get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid &&
+                        request.resource.data.projectId == projectId;
+
+        // Delete if user owns the parent project
+        allow delete: if isAuthenticated() &&
+                                get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+      }
+    }
+
+    // Users collection (optional - for user profiles)
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Top-level Resources collection (for easier querying)
+    match /resources/{resourceId} {
+      // Allow reading resources if user owns the associated project
+      allow get: if isAuthenticated() &&
+                   get(/databases/$(database)/documents/projects/$(resource.data.projectId)).data.ownerId == request.auth.uid;
+
+      // Allow listing resources for authenticated users (query filters by projectId)
+      allow list: if isAuthenticated();
+
+      // Allow creating resources if user owns the project
+      allow create: if isAuthenticated() &&
+                      get(/databases/$(database)/documents/projects/$(request.resource.data.projectId)).data.ownerId == request.auth.uid &&
+                      request.resource.data.createdBy == request.auth.uid;
+
+      // Allow updating/deleting if user owns the project
+      allow update, delete: if isAuthenticated() &&
+                              get(/databases/$(database)/documents/projects/$(resource.data.projectId)).data.ownerId == request.auth.uid;
+    }
+  }
+}
